@@ -1,0 +1,26 @@
+# Prueba 5 — SUPG transitorio (compara con: L_plate con eps = 0.5, deal_26 con eps = 0.005)
+# Para comparar hay que hacerle 3 cambios a tu codigo: ver la guia de pruebas.
+# Tu codigo: FE_Q grado 3, refinamiento inicial 2, theta = 0.5, dt = 0.002,
+#            tau = 1/sqrt((2/dt)^2 + (2|u|/h)^2 + (4 eps/h^2)^2), AMR cada 25 pasos
+subsection Problema
+  set Difusion                = 0.5     # 0.005 para deal_26
+  set Refinamientos iniciales = 2
+end
+subsection Metodo
+  set Nombre   = supg
+  set Grado    = 3
+  set Tau SUPG = raiz
+end
+subsection Integrador
+  set Nombre = theta
+end
+subsection Tiempo
+  set Tiempo final              = 0.1    # 50 pasos: incluye los refinamientos de los pasos 25 y 50
+  set Paso de tiempo            = 0.002
+  set Theta                     = 0.5
+  set Pasos entre refinamientos = 25
+  set Pasos entre salidas       = 10
+end
+subsection Salida
+  set Carpeta = res_p5_supg_transitorio
+end

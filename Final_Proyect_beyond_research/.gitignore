@@ -1,0 +1,31 @@
+# Compilación
+build*/
+CMakeCache.txt
+CMakeFiles/
+Makefile
+cmake_install.cmake
+compile_commands.json
+solver_fem
+placa_L_V6
+adveccion_dg_transitorio
+
+# Resultados de las simulaciones
+*.vtu
+*.vtk
+*.pvd
+*.gpl
+sim/
+resultados*/
+
+# LaTeX
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.log
+*.out
+*.run.xml
+*.synctex.gz
+
+# Editor
+.vscode/

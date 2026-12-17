@@ -1,0 +1,17 @@
+# Prueba 2 — SUPG estacionario (compara con: Ejercicio 3)
+# Ejercicio 3: FE_Q grado 3, refinamiento inicial 2, tau = (coth(Pe) - 1/Pe) h/2
+subsection Problema
+  set Difusion                = 0.005
+  set Refinamientos iniciales = 2
+end
+subsection Metodo
+  set Nombre   = supg      # cambia a galerkin para ver la diferencia
+  set Grado    = 3
+  set Tau SUPG = optimo
+end
+subsection Refinamiento
+  set Ciclos = 1
+end
+subsection Salida
+  set Carpeta = res_p2_supg
+end

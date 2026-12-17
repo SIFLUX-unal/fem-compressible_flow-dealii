@@ -1,0 +1,22 @@
+# DG upwind transitorio con Runge-Kutta explicito y dt por CFL
+# (como tu adveccion_dg_transitorio: rk 2 1 4 0.3)
+subsection Problema
+  set Refinamientos iniciales = 4
+end
+subsection Metodo
+  set Nombre = dg
+  set Grado  = 1
+end
+subsection Integrador
+  set Nombre = rk
+end
+subsection Tiempo
+  set Tiempo final              = 2.0
+  set CFL                       = 0.3
+  set Orden RK                  = 2
+  set Pasos entre refinamientos = 0      # malla fija, como tu codigo
+  set Pasos entre salidas       = 20
+end
+subsection Salida
+  set Carpeta = res_dg_rk
+end

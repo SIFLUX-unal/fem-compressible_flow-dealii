@@ -1,0 +1,9 @@
+# SUPG estacionario con refinamiento adaptativo (como tu Ejercicio 3)
+subsection Metodo
+  set Nombre   = supg
+  set Grado    = 3
+  set Tau SUPG = optimo
+end
+subsection Salida
+  set Carpeta = res_supg_estacionario
+end

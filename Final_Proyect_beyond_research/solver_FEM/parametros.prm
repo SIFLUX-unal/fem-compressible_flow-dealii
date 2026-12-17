@@ -1,0 +1,54 @@
+# ---------------------------------------------------------------------
+#  Parametros de solver_fem.   Uso:  ./solver_fem parametros.prm
+#  (lo que no aparezca en el archivo toma su valor por defecto; ver
+#   resultados/parametros_usados.prm despues de correr)
+# ---------------------------------------------------------------------
+
+subsection Problema
+  set Nombre                  = placa_L
+  set Dimension               = 2
+  set Difusion                = 0.005
+  set Refinamientos iniciales = 2
+end
+
+subsection Metodo
+  set Nombre     = galerkin   # galerkin | supg | dg
+  set Grado      = 3
+  set Tau SUPG   = optimo     # optimo | raiz      (solo si Nombre = supg)
+  set Factor tau = 1.0        # multiplica a tau   (solo si Nombre = supg)
+end
+
+subsection Integrador
+  set Nombre = estacionario   # estacionario | theta | rk
+end
+
+subsection Tiempo             # solo theta y rk
+  set Tiempo final              = 4.0
+  set Paso de tiempo            = 0.002  # dt fijo (si CFL = 0)
+  set CFL                       = 0.0    # > 0: dt = CFL h_min / ((2p+1)|u|max)
+  set Theta                     = 0.5    # 0.5 Crank-Nicolson | 1.0 Euler implicito
+  set Orden RK                  = 4      # 1 Euler | 2 Heun | 3 SSP-RK3 | 4 RK4
+  set Pasos entre refinamientos = 25     # 0 = malla fija
+  set Pasos entre salidas       = 10
+end
+
+subsection Solver
+  set Solver                = gmres        # gmres | directo
+  set Precondicionador      = auto         # auto | ilu | ssor_bloque | jacobi | ninguno
+  set Tolerancia            = 1e-10
+  set Maximo de iteraciones = 5000
+  set Vectores GMRES        = 50
+end
+
+subsection Refinamiento
+  set Ciclos                = 6      # solo estacionario
+  set Fraccion a refinar    = 0.2
+  set Fraccion a engrosar   = 0.1
+  set Niveles extra maximos = 5
+end
+
+subsection Salida
+  set Carpeta = resultados   # abre resultados/solucion.pvd en ParaView
+  set Prefijo = solucion
+  set Hilos   = 0            # 0 = todos los disponibles
+end

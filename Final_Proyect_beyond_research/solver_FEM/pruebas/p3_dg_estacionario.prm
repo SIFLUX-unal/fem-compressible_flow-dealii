@@ -1,0 +1,16 @@
+# Prueba 3 — DG upwind estacionario (compara con: L_plate_convec)
+# L_plate_convec: FE_DGQ grado 2, malla de 12 celdas refinada 2 veces = 192 celdas
+# (aqui la malla base tiene 3 celdas, por eso 3 refinamientos dan las mismas 192)
+subsection Metodo
+  set Nombre = dg
+  set Grado  = 2
+end
+subsection Problema
+  set Refinamientos iniciales = 3
+end
+subsection Refinamiento
+  set Ciclos = 1
+end
+subsection Salida
+  set Carpeta = res_p3_dg
+end

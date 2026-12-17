@@ -1,0 +1,11 @@
+cmake_minimum_required(VERSION 3.13.4)
+
+find_package(deal.II 9.7.0 REQUIRED
+  HINTS ${DEAL_II_DIR} $ENV{DEAL_II_DIR}
+)
+deal_ii_initialize_cached_variables()
+
+project(adveccion_dg_transitorio)
+
+add_executable(adveccion_dg_transitorio adveccion_dg_transitorio.cc)
+deal_ii_setup_target(adveccion_dg_transitorio)

@@ -1,0 +1,25 @@
+# SUPG transitorio con Crank-Nicolson y AMR (como tu L_plate)
+subsection Problema
+  set Difusion = 0.5        # tu L_plate usa 0.5; prueba tambien 0.005
+end
+subsection Metodo
+  set Nombre   = supg
+  set Grado    = 3
+  set Tau SUPG = raiz       # incluye el termino 2/dt
+end
+subsection Integrador
+  set Nombre = theta
+end
+subsection Tiempo
+  set Tiempo final              = 4.0
+  set Paso de tiempo            = 0.002
+  set Theta                     = 0.5
+  set Pasos entre refinamientos = 25
+  set Pasos entre salidas       = 10
+end
+subsection Refinamiento
+  set Niveles extra maximos = 3
+end
+subsection Salida
+  set Carpeta = res_supg_theta
+end
